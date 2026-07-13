@@ -1,0 +1,1618 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RuralCare+ | Telemedicine for Rural Healthcare</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        body { font-family: 'Inter', sans-serif; scroll-behavior: smooth; }
+        .bg-rural-blue { background-color: #0056b3; }
+        .text-rural-blue { color: #0056b3; }
+        .border-rural-blue { border-color: #0056b3; }
+        .page-view { min-height: calc(100vh - 64px); }
+        .sidebar-item-active { background-color: #f3f4f6; color: #0056b3; border-right: 4px solid #0056b3; }
+        @media (max-width: 768px) {
+            .sidebar-hidden { transform: translateX(-100%); transition: transform 0.3s ease; }
+            .sidebar-visible { transform: translateX(0); transition: transform 0.3s ease; }
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-900">
+
+    <!-- Navigation -->
+    <nav id="main-nav" class="bg-white shadow-sm sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16 items-center">
+                <div class="flex items-center">
+                    <div onclick="showPage('landing')" class="flex-shrink-0 flex items-center text-rural-blue font-bold text-2xl cursor-pointer">
+                        <i data-lucide="plus-square" class="mr-2"></i> RuralCare+
+                    </div>
+                    <div class="hidden md:ml-10 md:flex md:space-x-8">
+                        <a href="javascript:void(0)" onclick="showPage('landing')" class="text-gray-600 hover:text-rural-blue px-3 py-2 text-sm font-medium">Home</a>
+                        <a href="javascript:void(0)" onclick="showPage('services')" class="text-gray-600 hover:text-rural-blue px-3 py-2 text-sm font-medium">Services</a>
+                        <a href="javascript:void(0)" onclick="showPage('how-it-works')" class="text-gray-600 hover:text-rural-blue px-3 py-2 text-sm font-medium">How it Works</a>
+                        <a href="javascript:void(0)" onclick="showPage('contact-about')" class="text-gray-600 hover:text-rural-blue px-3 py-2 text-sm font-medium">About Us</a>
+                        <a href="javascript:void(0)" onclick="showPage('contact-about')" class="text-gray-600 hover:text-rural-blue px-3 py-2 text-sm font-medium">Contact</a>
+                    </div>
+                </div>
+                <div class="flex items-center">
+                    <button onclick="showPage('login')" class="bg-rural-blue text-white px-5 py-2 rounded-lg text-sm font-semibold hover:bg-blue-700 transition">Login / Register</button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Container -->
+    <main id="app-container">
+
+        <!-- PUBLIC PAGES -->
+        <div id="public-pages">
+            <!-- Screen 1: Landing Page -->
+            <section id="landing-page" class="page-view">
+                <div class="relative bg-white overflow-hidden">
+                    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-24 flex flex-col lg:flex-row items-center">
+                        <div class="lg:w-1/2 text-center lg:text-left">
+                            <h1 class="text-4xl lg:text-5xl font-extrabold text-gray-900 leading-tight">
+                                Telemedicine Access <br> for Rural Healthcare <br> in <span class="text-rural-blue">Tamil Nadu</span>
+                            </h1>
+                            <p class="mt-4 text-lg text-gray-600">
+                                Bridging the gap for every village. <br> Consult doctors online, anytime, anywhere.
+                            </p>
+                            <div class="mt-8 flex flex-col sm:flex-row justify-center lg:justify-start space-y-4 sm:space-y-0 sm:space-x-4">
+                                <button onclick="showPage('login')" class="bg-rural-blue text-white px-8 py-3 rounded-lg font-bold shadow-lg hover:bg-blue-700 transition">Book Consultation</button>
+                                <button onclick="showPage('emergency-sos')" class="bg-red-600 text-white px-8 py-3 rounded-lg font-bold shadow-lg hover:bg-red-700 transition">Emergency SOS</button>
+                            </div>
+                        </div>
+                        <div class="lg:w-1/2 mt-12 lg:mt-0 relative">
+                            <img src="https://images.unsplash.com/photo-1584515154534-89ec73a03a7a?auto=format&fit=crop&q=80&w=800" alt="Doctor with family" class="rounded-2xl shadow-2xl">
+                        </div>
+                    </div>
+                </div>
+            <!-- Features Grid -->
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+                <div class="grid grid-cols-2 md:grid-cols-5 gap-6 text-center">
+                    <div onclick="showPage('login')" class="p-6 bg-white rounded-xl shadow-md border border-gray-100 flex flex-col items-center cursor-pointer hover:border-rural-blue transition">
+                        <i data-lucide="video" class="w-10 h-10 text-rural-blue mb-3"></i>
+                        <span class="text-sm font-semibold">Video Consultation</span>
+                    </div>
+                    <div onclick="showPage('login')" class="p-6 bg-white rounded-xl shadow-md border border-gray-100 flex flex-col items-center cursor-pointer hover:border-rural-blue transition">
+                        <i data-lucide="bot" class="w-10 h-10 text-rural-blue mb-3"></i>
+                        <span class="text-sm font-semibold">AI Health Assistant</span>
+                    </div>
+                    <div onclick="showPage('login')" class="p-6 bg-white rounded-xl shadow-md border border-gray-100 flex flex-col items-center cursor-pointer hover:border-rural-blue transition">
+                        <i data-lucide="file-text" class="w-10 h-10 text-rural-blue mb-3"></i>
+                        <span class="text-sm font-semibold">Digital Records</span>
+                    </div>
+                    <div onclick="showPage('login')" class="p-6 bg-white rounded-xl shadow-md border border-gray-100 flex flex-col items-center cursor-pointer hover:border-rural-blue transition">
+                        <i data-lucide="bell" class="w-10 h-10 text-rural-blue mb-3"></i>
+                        <span class="text-sm font-semibold">Medicine Reminder</span>
+                    </div>
+                    <div onclick="showPage('emergency-sos')" class="p-6 bg-white rounded-xl shadow-md border border-gray-100 flex flex-col items-center cursor-pointer hover:border-rural-blue transition">
+                        <i data-lucide="alert-circle" class="w-10 h-10 text-rural-blue mb-3"></i>
+                        <span class="text-sm font-semibold">Emergency SOS</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Why Choose Us -->
+            <section class="bg-white py-16">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="text-center mb-12">
+                        <h2 class="text-3xl font-bold text-gray-900">Why Choose RuralCare+?</h2>
+                        <p class="mt-4 text-gray-600">Bringing advanced healthcare to the doorstep of every village in Tamil Nadu.</p>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                        <div class="p-8 bg-gray-50 rounded-2xl text-center">
+                            <div class="w-16 h-16 bg-blue-100 text-rural-blue rounded-full flex items-center justify-center mx-auto mb-6">
+                                <i data-lucide="clock" class="w-8 h-8"></i>
+                            </div>
+                            <h3 class="text-xl font-bold mb-4">24/7 Availability</h3>
+                            <p class="text-gray-600">Access to doctors and medical help anytime, even during the night.</p>
+                        </div>
+                        <div class="p-8 bg-gray-50 rounded-2xl text-center">
+                            <div class="w-16 h-16 bg-green-100 text-green-600 rounded-full flex items-center justify-center mx-auto mb-6">
+                                <i data-lucide="shield-check" class="w-8 h-8"></i>
+                            </div>
+                            <h3 class="text-xl font-bold mb-4">Expert Doctors</h3>
+                            <p class="text-gray-600">Qualified specialists from top hospitals across the state.</p>
+                        </div>
+                        <div class="p-8 bg-gray-50 rounded-2xl text-center">
+                            <div class="w-16 h-16 bg-purple-100 text-purple-600 rounded-full flex items-center justify-center mx-auto mb-6">
+                                <i data-lucide="languages" class="w-8 h-8"></i>
+                            </div>
+                            <h3 class="text-xl font-bold mb-4">Local Language Support</h3>
+                            <p class="text-gray-600">Consultations available in Tamil for better understanding.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Testimonials -->
+            <section class="bg-gray-50 py-16">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="text-center mb-12">
+                        <h2 class="text-3xl font-bold text-gray-900">What Our Patients Say</h2>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                        <div class="bg-white p-8 rounded-2xl shadow-sm border border-gray-100 italic">
+                            "RuralCare+ has been a lifesaver. I didn't have to travel 50km to the city for my heart checkup. Dr. Karthikeyan explained everything in Tamil."
+                            <p class="mt-4 not-italic font-bold text-rural-blue">- Meena R., Kothur Village</p>
+                        </div>
+                        <div class="bg-white p-8 rounded-2xl shadow-sm border border-gray-100 italic">
+                            "The AI assistant helped me understand my symptoms before I even booked a call. Very easy to use for villagers like us."
+                            <p class="mt-4 not-italic font-bold text-rural-blue">- Ramanathan K., Dharmapuri</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            </section>
+
+            <!-- Screen 2: Login / Register -->
+            <section id="login-page" class="page-view hidden bg-gray-100 py-12">
+                <div class="max-w-4xl mx-auto bg-white rounded-2xl shadow-xl overflow-hidden flex flex-col md:flex-row">
+                    <div class="md:w-1/2 bg-rural-blue text-white p-12 flex flex-col justify-center">
+                        <h2 class="text-3xl font-bold mb-2">Welcome Back!</h2>
+                        <p class="text-blue-100 mb-8">Login to your account</p>
+                        <div class="space-y-4">
+                            <div>
+                                <label class="block text-xs font-semibold mb-1 uppercase">Login as</label>
+                                <select id="login-role" class="w-full bg-blue-600 border border-blue-400 rounded-lg py-2 px-3 text-white">
+                                    <option value="patient">Patient</option>
+                                    <option value="doctor">Doctor</option>
+                                    <option value="health-worker">Health Worker</option>
+                                    <option value="admin">Admin</option>
+                                </select>
+                            </div>
+                            <input type="text" placeholder="Mobile Number / Email" class="w-full bg-blue-600 border border-blue-400 rounded-lg py-2 px-3 placeholder-blue-200">
+                            <input type="password" placeholder="Password" class="w-full bg-blue-600 border border-blue-400 rounded-lg py-2 px-3 placeholder-blue-200">
+                    <button onclick="doLogin()" class="w-full bg-white text-rural-blue font-bold py-3 rounded-lg shadow-lg hover:bg-gray-100 transition">Login</button>
+                    <div class="flex justify-between items-center text-xs mt-4">
+                        <a href="javascript:void(0)" class="hover:underline opacity-80">Forgot Password?</a>
+                        <a href="javascript:void(0)" class="hover:underline font-bold">Login with OTP</a>
+                    </div>
+                        </div>
+                    </div>
+                    <div class="md:w-1/2 p-12">
+                        <h2 class="text-3xl font-bold text-gray-800 mb-6">Create Account</h2>
+                        <div class="space-y-4">
+                            <div class="grid grid-cols-2 gap-4">
+                                <input type="text" placeholder="Full Name" class="bg-gray-50 border border-gray-300 rounded-lg py-2 px-3">
+                                <input type="text" placeholder="Mobile" class="bg-gray-50 border border-gray-300 rounded-lg py-2 px-3">
+                            </div>
+                            <input type="password" placeholder="Password" class="w-full bg-gray-50 border border-gray-300 rounded-lg py-2 px-3">
+                            <input type="password" placeholder="Confirm Password" class="w-full bg-gray-50 border border-gray-300 rounded-lg py-2 px-3">
+                            <button class="w-full bg-rural-blue text-white font-bold py-3 rounded-lg transition">Register</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Screen: Services -->
+            <section id="services-page" class="page-view hidden py-16 bg-white">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="text-center mb-16">
+                        <h2 class="text-3xl font-bold text-gray-900">Our Healthcare Services</h2>
+                        <p class="mt-4 text-gray-600">Tailored medical solutions for rural communities.</p>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                        <div class="p-8 border border-gray-100 rounded-2xl shadow-sm hover:shadow-md transition">
+                            <i data-lucide="video" class="w-12 h-12 text-rural-blue mb-6"></i>
+                            <h3 class="text-xl font-bold mb-4">Video Consultation</h3>
+                            <p class="text-gray-600">Connect face-to-face with expert doctors from major cities without leaving your village.</p>
+                        </div>
+                        <div class="p-8 border border-gray-100 rounded-2xl shadow-sm hover:shadow-md transition">
+                            <i data-lucide="bot" class="w-12 h-12 text-rural-blue mb-6"></i>
+                            <h3 class="text-xl font-bold mb-4">AI Health Assistant</h3>
+                            <p class="text-gray-600">Our smart AI can help you understand symptoms and provide health guidance in Tamil.</p>
+                        </div>
+                        <div class="p-8 border border-gray-100 rounded-2xl shadow-sm hover:shadow-md transition">
+                            <i data-lucide="file-text" class="w-12 h-12 text-rural-blue mb-6"></i>
+                            <h3 class="text-xl font-bold mb-4">Digital Health Records</h3>
+                            <p class="text-gray-600">Securely store your medical history, prescriptions, and lab reports online for easy access.</p>
+                        </div>
+                        <div class="p-8 border border-gray-100 rounded-2xl shadow-sm hover:shadow-md transition">
+                            <i data-lucide="bell" class="w-12 h-12 text-rural-blue mb-6"></i>
+                            <h3 class="text-xl font-bold mb-4">Medicine Reminders</h3>
+                            <p class="text-gray-600">Never miss a dose with our automated SMS and app alerts for your prescriptions.</p>
+                        </div>
+                        <div class="p-8 border border-gray-100 rounded-2xl shadow-sm hover:shadow-md transition">
+                            <i data-lucide="activity" class="w-12 h-12 text-rural-blue mb-6"></i>
+                            <h3 class="text-xl font-bold mb-4">Vital Monitoring</h3>
+                            <p class="text-gray-600">Track BP, heart rate, and sugar levels with help from our local health workers.</p>
+                        </div>
+                        <div class="p-8 border border-gray-100 rounded-2xl shadow-sm hover:shadow-md transition">
+                            <i data-lucide="truck" class="w-12 h-12 text-rural-blue mb-6"></i>
+                            <h3 class="text-xl font-bold mb-4">Pharmacy Support</h3>
+                            <p class="text-gray-600">Get medicines delivered to your nearest Primary Health Centre or village coordinator.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Screen: How It Works -->
+            <section id="how-it-works-page" class="page-view hidden py-16 bg-gray-50">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="text-center mb-16">
+                        <h2 class="text-3xl font-bold text-gray-900">How It Works</h2>
+                        <p class="mt-4 text-gray-600">Accessing healthcare is now easier than ever.</p>
+                    </div>
+                    <div class="space-y-12">
+                        <div class="flex flex-col md:flex-row items-center gap-8">
+                            <div class="md:w-1/2">
+                                <div class="w-12 h-12 bg-rural-blue text-white rounded-full flex items-center justify-center font-bold text-xl mb-6">1</div>
+                                <h3 class="text-2xl font-bold mb-4">Register Your Account</h3>
+                                <p class="text-gray-600">Sign up as a patient using your mobile number. Our village health workers can help you if you don't have a smartphone.</p>
+                            </div>
+                            <div class="md:w-1/2 bg-white p-4 rounded-2xl shadow-sm">
+                                <img src="https://images.unsplash.com/photo-1516321497487-e288fb19713f?auto=format&fit=crop&q=80&w=800" class="rounded-xl">
+                            </div>
+                        </div>
+                        <div class="flex flex-col md:flex-row-reverse items-center gap-8">
+                            <div class="md:w-1/2">
+                                <div class="w-12 h-12 bg-rural-blue text-white rounded-full flex items-center justify-center font-bold text-xl mb-6">2</div>
+                                <h3 class="text-2xl font-bold mb-4">Book an Appointment</h3>
+                                <p class="text-gray-600">Select a specialist and pick a convenient time slot for your video consultation.</p>
+                            </div>
+                            <div class="md:w-1/2 bg-white p-4 rounded-2xl shadow-sm">
+                                <img src="https://images.unsplash.com/photo-1505751172876-fa1923c5c528?auto=format&fit=crop&q=80&w=800" class="rounded-xl">
+                            </div>
+                        </div>
+                        <div class="flex flex-col md:flex-row items-center gap-8">
+                            <div class="md:w-1/2">
+                                <div class="w-12 h-12 bg-rural-blue text-white rounded-full flex items-center justify-center font-bold text-xl mb-6">3</div>
+                                <h3 class="text-2xl font-bold mb-4">Consult Online</h3>
+                                <p class="text-gray-600">Talk to your doctor via high-quality video call. Discuss your symptoms and get expert advice in Tamil.</p>
+                            </div>
+                            <div class="md:w-1/2 bg-white p-4 rounded-2xl shadow-sm">
+                                <img src="https://images.unsplash.com/photo-1576091160550-2173dba999ef?auto=format&fit=crop&q=80&w=800" class="rounded-xl">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Screen: Contact & About -->
+            <section id="contact-about-page" class="page-view hidden py-16 bg-white">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center mb-16">
+                        <div>
+                            <h1 class="text-4xl font-black text-gray-900 mb-6">About RuralCare+</h1>
+                            <p class="text-lg text-gray-600 leading-relaxed">
+                                RuralCare+ is an initiative to provide accessible, affordable and quality healthcare to rural communities of Tamil Nadu through telemedicine, AI technology and digital healthcare solutions. We bridge the distance between expert medical care and those who need it most.
+                            </p>
+                            <div class="mt-8 grid grid-cols-2 gap-6">
+                                <div class="flex items-start">
+                                    <i data-lucide="check-circle" class="text-rural-blue mr-3 mt-1"></i>
+                                    <div>
+                                        <p class="font-bold">Expert Doctors</p>
+                                        <p class="text-xs text-gray-500">24/7 Availability</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-start">
+                                    <i data-lucide="check-circle" class="text-rural-blue mr-3 mt-1"></i>
+                                    <div>
+                                        <p class="font-bold">AI Diagnostics</p>
+                                        <p class="text-xs text-gray-500">Smart Symptom Checker</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="bg-blue-50 rounded-3xl p-8 relative overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1576091160550-2173dba999ef?auto=format&fit=crop&q=80&w=800" class="rounded-2xl shadow-xl relative z-10">
+                            <div class="absolute -top-10 -right-10 w-40 h-40 bg-rural-blue/10 rounded-full blur-2xl"></div>
+                        </div>
+                    </div>
+
+                    <div class="bg-white rounded-3xl shadow-xl p-8 md:p-12 grid grid-cols-1 lg:grid-cols-3 gap-12 border border-gray-100">
+                        <div class="lg:col-span-1 space-y-8">
+                            <h3 class="text-2xl font-bold">Contact Us</h3>
+                            <div class="space-y-4">
+                                <div class="flex items-center">
+                                    <div class="w-10 h-10 bg-blue-50 text-rural-blue rounded-full flex items-center justify-center mr-4"><i data-lucide="map-pin"></i></div>
+                                    <p class="text-sm font-medium">Chennai, Tamil Nadu, India</p>
+                                </div>
+                                <div class="flex items-center">
+                                    <div class="w-10 h-10 bg-blue-50 text-rural-blue rounded-full flex items-center justify-center mr-4"><i data-lucide="phone"></i></div>
+                                    <p class="text-sm font-medium">+91 98765 43210</p>
+                                </div>
+                                <div class="flex items-center">
+                                    <div class="w-10 h-10 bg-blue-50 text-rural-blue rounded-full flex items-center justify-center mr-4"><i data-lucide="mail"></i></div>
+                                    <p class="text-sm font-medium">support@ruralcare.in</p>
+                                </div>
+                            </div>
+                            <div class="flex space-x-4 pt-4">
+                                <div class="w-10 h-10 bg-gray-100 rounded-full flex items-center justify-center text-gray-600 hover:bg-rural-blue hover:text-white cursor-pointer transition"><i data-lucide="facebook"></i></div>
+                                <div class="w-10 h-10 bg-gray-100 rounded-full flex items-center justify-center text-gray-600 hover:bg-rural-blue hover:text-white cursor-pointer transition"><i data-lucide="twitter"></i></div>
+                                <div class="w-10 h-10 bg-gray-100 rounded-full flex items-center justify-center text-gray-600 hover:bg-rural-blue hover:text-white cursor-pointer transition"><i data-lucide="instagram"></i></div>
+                            </div>
+                        </div>
+                        <div class="lg:col-span-2">
+                            <h3 class="text-2xl font-bold mb-8">Send us a Message</h3>
+                            <form class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                <input type="text" placeholder="Your Name" class="bg-gray-50 border border-gray-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-rural-blue transition">
+                                <input type="email" placeholder="Email Address" class="bg-gray-50 border border-gray-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-rural-blue transition">
+                                <input type="text" placeholder="Subject" class="md:col-span-2 bg-gray-50 border border-gray-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-rural-blue transition">
+                                <textarea placeholder="Your Message" rows="4" class="md:col-span-2 bg-gray-50 border border-gray-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-rural-blue transition"></textarea>
+                                <button type="button" onclick="alert('Message Sent!')" class="md:col-span-2 bg-rural-blue text-white py-4 rounded-xl font-bold shadow-lg hover:bg-blue-700 transition">Send Message</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+    <!-- DASHBOARD AREA -->
+    <div id="dashboard-layout" class="hidden min-h-screen bg-gray-50 flex overflow-hidden">
+        <!-- Sidebar -->
+        <aside id="dashboard-sidebar" class="w-64 bg-white border-r border-gray-200 flex flex-col fixed md:sticky top-0 h-screen z-50 sidebar-hidden md:transform-none">
+            <div class="p-6 flex items-center justify-between text-rural-blue font-bold text-xl">
+                <div class="flex items-center"><i data-lucide="plus-square" class="mr-2"></i> <span id="brand-name">RuralCare+</span></div>
+                <button onclick="toggleSidebar()" class="md:hidden text-gray-400"><i data-lucide="x"></i></button>
+            </div>
+                <nav id="sidebar-nav" class="flex-1 px-4 space-y-1 overflow-y-auto">
+                    <!-- Dynamic Nav items -->
+                </nav>
+                <div class="p-4 border-t border-gray-200">
+                    <button onclick="logout()" class="flex items-center text-gray-600 hover:text-red-600 px-3 py-2 text-sm font-medium w-full transition">
+                        <i data-lucide="log-out" class="mr-3 w-5 h-5"></i> Logout
+                    </button>
+                </div>
+            </aside>
+
+            <!-- Content Area -->
+            <div class="flex-1 flex flex-col min-w-0">
+                <header class="h-16 bg-white border-b border-gray-200 flex items-center justify-between px-4 md:px-8 sticky top-0 z-40">
+                    <div class="flex items-center">
+                        <button onclick="toggleSidebar()" class="mr-4 text-gray-500 md:hidden"><i data-lucide="menu"></i></button>
+                        <h2 id="header-title" class="text-xl font-bold text-gray-800">Dashboard</h2>
+                    </div>
+                    <div class="flex items-center space-x-6">
+                        <div class="relative">
+                            <i data-lucide="bell" class="w-6 h-6 text-gray-400 cursor-pointer"></i>
+                            <span class="absolute -top-1 -right-1 bg-red-500 text-white text-[10px] rounded-full w-4 h-4 flex items-center justify-center">3</span>
+                        </div>
+                        <div class="flex items-center cursor-pointer" onclick="showPage('profile')">
+                            <img id="user-avatar" src="https://i.pravatar.cc/150?u=meena" class="w-9 h-9 rounded-full border border-gray-200">
+                            <div class="ml-3 hidden lg:block text-left leading-tight">
+                                <p id="user-display-name" class="text-sm font-bold text-gray-800">Meena R</p>
+                                <p id="user-role-label" class="text-[10px] text-gray-500 uppercase font-semibold">Patient</p>
+                            </div>
+                        </div>
+                    </div>
+                </header>
+                <div id="dashboard-content" class="p-8">
+                    <!-- Dashboard screens will be loaded here -->
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- UI Templates -->
+    <template id="tpl-patient-dashboard">
+        <div class="space-y-6">
+            <div class="flex justify-between items-center">
+                <div>
+                    <h1 class="text-2xl font-bold text-gray-900">Vanakkam, Meena 🙏</h1>
+                    <p class="text-gray-500">Take care of your health. We are here to help you!</p>
+                </div>
+                <button onclick="showPage('emergency-sos')" class="bg-red-500 text-white px-6 py-2 rounded-xl font-bold shadow-lg hover:bg-red-600 flex items-center animate-pulse">
+                    <i data-lucide="alert-triangle" class="mr-2"></i> Emergency SOS
+                </button>
+            </div>
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100">
+                    <h3 class="font-bold mb-4">Upcoming Appointment</h3>
+                    <div class="bg-blue-50 p-4 rounded-2xl flex items-center">
+                        <img src="https://i.pravatar.cc/150?u=dr1" class="w-12 h-12 rounded-full mr-4">
+                        <div>
+                            <p class="font-bold text-gray-800">Dr. Karthikeyan</p>
+                            <p class="text-xs text-gray-500">Cardiologist</p>
+                            <p class="text-xs font-bold text-rural-blue mt-1">May 24, 2024 • 11:00 AM</p>
+                        </div>
+                    </div>
+                    <button onclick="showPage('video-consultation')" class="w-full mt-4 bg-rural-blue text-white py-3 rounded-xl font-bold hover:bg-blue-700 transition">Join Call</button>
+                </div>
+                <div class="lg:col-span-2 bg-white p-6 rounded-2xl shadow-sm border border-gray-100">
+                    <div class="flex justify-between items-center mb-6">
+                        <h3 class="font-bold">Health Summary</h3>
+                        <span class="text-xs text-gray-400">Updated: Today, 10:30 AM</span>
+                    </div>
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                        <div class="p-4 bg-red-50 rounded-2xl border border-red-100 text-center">
+                            <p class="text-xs text-red-400 font-bold uppercase mb-1">BP</p>
+                            <p class="text-2xl font-black text-red-600 leading-none">120/80</p>
+                            <p class="text-[10px] text-red-400 mt-1">mmHg</p>
+                        </div>
+                        <div class="p-4 bg-blue-50 rounded-2xl border border-blue-100 text-center">
+                            <p class="text-xs text-blue-400 font-bold uppercase mb-1">Heart</p>
+                            <p class="text-2xl font-black text-blue-600 leading-none">72</p>
+                            <p class="text-[10px] text-blue-400 mt-1">bpm</p>
+                        </div>
+                        <div class="p-4 bg-green-50 rounded-2xl border border-green-100 text-center">
+                            <p class="text-xs text-green-400 font-bold uppercase mb-1">Oxygen</p>
+                            <p class="text-2xl font-black text-green-600 leading-none">98%</p>
+                            <p class="text-[10px] text-green-400 mt-1">SpO2</p>
+                        </div>
+                        <div class="p-4 bg-purple-50 rounded-2xl border border-purple-100 text-center">
+                            <p class="text-xs text-purple-400 font-bold uppercase mb-1">Sugar</p>
+                            <p class="text-2xl font-black text-purple-600 leading-none">110</p>
+                            <p class="text-[10px] text-purple-400 mt-1">mg/dL</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100">
+                    <h3 class="font-bold mb-4">Quick Actions</h3>
+                    <div class="grid grid-cols-2 gap-4">
+                        <div onclick="showPage('appointment-booking')" class="p-4 bg-gray-50 rounded-2xl border border-gray-200 text-center cursor-pointer hover:bg-blue-50 hover:border-blue-200 transition">
+                            <i data-lucide="calendar" class="w-6 h-6 text-rural-blue mx-auto mb-2"></i>
+                            <span class="text-xs font-bold">Book Appointment</span>
+                        </div>
+                        <div onclick="showPage('video-consultation')" class="p-4 bg-gray-50 rounded-2xl border border-gray-200 text-center cursor-pointer hover:bg-blue-50 hover:border-blue-200 transition">
+                            <i data-lucide="video" class="w-6 h-6 text-rural-blue mx-auto mb-2"></i>
+                            <span class="text-xs font-bold">Video Consult</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="py-12 border-t border-gray-100">
+                <h3 class="text-2xl font-bold mb-8 text-center">Our Team</h3>
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-8">
+                    <div class="text-center">
+                        <img src="https://i.pravatar.cc/150?u=team1" class="w-20 h-20 rounded-full mx-auto mb-4 border-2 border-rural-blue">
+                        <p class="font-bold text-sm">Dr. Arulmani</p>
+                        <p class="text-[10px] text-gray-500">Chief Medical Officer</p>
+                    </div>
+                    <div class="text-center">
+                        <img src="https://i.pravatar.cc/150?u=team2" class="w-20 h-20 rounded-full mx-auto mb-4 border-2 border-rural-blue">
+                        <p class="font-bold text-sm">Priya S.</p>
+                        <p class="text-[10px] text-gray-500">Technical Lead</p>
+                    </div>
+                    <div class="text-center">
+                        <img src="https://i.pravatar.cc/150?u=team3" class="w-20 h-20 rounded-full mx-auto mb-4 border-2 border-rural-blue">
+                        <p class="font-bold text-sm">Karthik R.</p>
+                        <p class="text-[10px] text-gray-500">Field Coordinator</p>
+                    </div>
+                    <div class="text-center">
+                        <img src="https://i.pravatar.cc/150?u=team4" class="w-20 h-20 rounded-full mx-auto mb-4 border-2 border-rural-blue">
+                        <p class="font-bold text-sm">Selvi M.</p>
+                        <p class="text-[10px] text-gray-500">UX Designer</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </template>
+
+    <template id="tpl-health-worker-dashboard">
+        <div class="space-y-6">
+            <h1 class="text-2xl font-bold text-gray-900">Vanakkam, Lakshmi 🙏</h1>
+            <p class="text-gray-500">Village Health Worker • Kothur Village</p>
+
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100 text-center">
+                    <p class="text-gray-400 text-[10px] uppercase font-bold mb-1">Registered Patients</p>
+                    <p class="text-3xl font-bold text-gray-900">156</p>
+                </div>
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100 text-center">
+                    <p class="text-gray-400 text-[10px] uppercase font-bold mb-1">Today's Visits</p>
+                    <p class="text-3xl font-bold text-green-600">12</p>
+                </div>
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100 text-center">
+                    <p class="text-gray-400 text-[10px] uppercase font-bold mb-1">Pending Sync</p>
+                    <p class="text-3xl font-bold text-orange-500">8</p>
+                </div>
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100 text-center">
+                    <p class="text-gray-400 text-[10px] uppercase font-bold mb-1">SOS Alerts</p>
+                    <p class="text-3xl font-bold text-red-600">0</p>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100">
+                    <h3 class="font-bold mb-4">Quick Actions</h3>
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="p-4 bg-blue-50 rounded-2xl border border-blue-100 text-center cursor-pointer hover:bg-blue-100 transition">
+                            <i data-lucide="user-plus" class="w-6 h-6 text-rural-blue mx-auto mb-2"></i>
+                            <span class="text-xs font-bold">Register Patient</span>
+                        </div>
+                        <div class="p-4 bg-green-50 rounded-2xl border border-green-100 text-center cursor-pointer hover:bg-green-100 transition">
+                            <i data-lucide="activity" class="w-6 h-6 text-green-600 mx-auto mb-2"></i>
+                            <span class="text-xs font-bold">Upload Vitals</span>
+                        </div>
+                        <div class="p-4 bg-purple-50 rounded-2xl border border-purple-100 text-center cursor-pointer hover:bg-purple-100 transition">
+                            <i data-lucide="calendar" class="w-6 h-6 text-purple-600 mx-auto mb-2"></i>
+                            <span class="text-xs font-bold">Health Camp</span>
+                        </div>
+                        <div class="p-4 bg-orange-50 rounded-2xl border border-orange-100 text-center cursor-pointer hover:bg-orange-100 transition">
+                            <i data-lucide="refresh-cw" class="w-6 h-6 text-orange-600 mx-auto mb-2"></i>
+                            <span class="text-xs font-bold">Offline Sync</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
+                    <div class="p-6 border-b border-gray-100 flex justify-between items-center">
+                        <h3 class="font-bold">Recent Registrations</h3>
+                        <button class="text-rural-blue text-xs font-bold">View All</button>
+                    </div>
+                    <table class="w-full text-left">
+                        <tbody class="divide-y divide-gray-50 text-xs">
+                            <tr>
+                                <td class="px-6 py-4 font-medium">Kuppusamy M</td>
+                                <td class="px-6 py-4 text-gray-500">62 / M</td>
+                                <td class="px-6 py-4"><span class="px-2 py-0.5 bg-green-100 text-green-600 rounded text-[10px] font-bold">Synced</span></td>
+                            </tr>
+                            <tr>
+                                <td class="px-6 py-4 font-medium">Anjalai A</td>
+                                <td class="px-6 py-4 text-gray-500">45 / F</td>
+                                <td class="px-6 py-4"><span class="px-2 py-0.5 bg-orange-100 text-orange-600 rounded text-[10px] font-bold">Pending</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            <div class="py-12 border-t border-gray-100">
+                <h3 class="text-2xl font-bold mb-8 text-center">Our Team</h3>
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-8">
+                    <div class="text-center">
+                        <img src="https://i.pravatar.cc/150?u=team1" class="w-20 h-20 rounded-full mx-auto mb-4 border-2 border-rural-blue">
+                        <p class="font-bold text-sm">Dr. Arulmani</p>
+                        <p class="text-[10px] text-gray-500">Chief Medical Officer</p>
+                    </div>
+                    <div class="text-center">
+                        <img src="https://i.pravatar.cc/150?u=team2" class="w-20 h-20 rounded-full mx-auto mb-4 border-2 border-rural-blue">
+                        <p class="font-bold text-sm">Priya S.</p>
+                        <p class="text-[10px] text-gray-500">Technical Lead</p>
+                    </div>
+                    <div class="text-center">
+                        <img src="https://i.pravatar.cc/150?u=team3" class="w-20 h-20 rounded-full mx-auto mb-4 border-2 border-rural-blue">
+                        <p class="font-bold text-sm">Karthik R.</p>
+                        <p class="text-[10px] text-gray-500">Field Coordinator</p>
+                    </div>
+                    <div class="text-center">
+                        <img src="https://i.pravatar.cc/150?u=team4" class="w-20 h-20 rounded-full mx-auto mb-4 border-2 border-rural-blue">
+                        <p class="font-bold text-sm">Selvi M.</p>
+                        <p class="text-[10px] text-gray-500">UX Designer</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </template>
+
+    <template id="tpl-doctor-dashboard">
+        <div class="space-y-6">
+            <h1 class="text-2xl font-bold text-gray-900">Good Morning, Dr. Karthikeyan 🩺</h1>
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100">
+                    <p class="text-gray-500 text-sm">Patients Today</p>
+                    <p class="text-3xl font-bold">12</p>
+                </div>
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100">
+                    <p class="text-gray-500 text-sm">Consultations</p>
+                    <p class="text-3xl font-bold text-green-600">8</p>
+                </div>
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100">
+                    <p class="text-gray-500 text-sm">Pending</p>
+                    <p class="text-3xl font-bold text-orange-500">4</p>
+                </div>
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100">
+                    <p class="text-gray-500 text-sm">New Patients</p>
+                    <p class="text-3xl font-bold text-rural-blue">2</p>
+                </div>
+            </div>
+            <div class="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
+                <div class="p-6 border-b border-gray-100 flex justify-between items-center">
+                    <h3 class="font-bold">Patient Queue</h3>
+                    <button class="text-rural-blue text-sm font-bold">View All</button>
+                </div>
+                <table class="w-full text-left">
+                    <thead class="bg-gray-50 text-gray-500 text-xs uppercase font-bold">
+                        <tr>
+                            <th class="px-6 py-4">Name</th>
+                            <th class="px-6 py-4">Age/Sex</th>
+                            <th class="px-6 py-4">Problem</th>
+                            <th class="px-6 py-4">Status</th>
+                            <th class="px-6 py-4">Action</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-gray-100 text-sm">
+                        <tr>
+                            <td class="px-6 py-4 font-medium">Meena R</td>
+                            <td class="px-6 py-4">32 / F</td>
+                            <td class="px-6 py-4">Chest Pain</td>
+                            <td class="px-6 py-4"><span class="px-2 py-1 bg-green-100 text-green-600 rounded-lg text-xs font-bold">Waiting</span></td>
+                            <td class="px-6 py-4"><button onclick="showPage('video-consultation')" class="bg-rural-blue text-white px-3 py-1 rounded-lg text-xs font-bold">Start</button></td>
+                        </tr>
+                        <tr>
+                            <td class="px-6 py-4 font-medium">Ramanathan K</td>
+                            <td class="px-6 py-4">58 / M</td>
+                            <td class="px-6 py-4">High BP</td>
+                            <td class="px-6 py-4"><span class="px-2 py-1 bg-orange-100 text-orange-600 rounded-lg text-xs font-bold">Delayed</span></td>
+                            <td class="px-6 py-4"><button class="bg-gray-200 text-gray-500 px-3 py-1 rounded-lg text-xs font-bold">Notify</button></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="py-12 border-t border-gray-100">
+                <h3 class="text-2xl font-bold mb-8 text-center">Our Team</h3>
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-8">
+                    <div class="text-center">
+                        <img src="https://i.pravatar.cc/150?u=team1" class="w-20 h-20 rounded-full mx-auto mb-4 border-2 border-rural-blue">
+                        <p class="font-bold text-sm">Dr. Arulmani</p>
+                        <p class="text-[10px] text-gray-500">Chief Medical Officer</p>
+                    </div>
+                    <div class="text-center">
+                        <img src="https://i.pravatar.cc/150?u=team2" class="w-20 h-20 rounded-full mx-auto mb-4 border-2 border-rural-blue">
+                        <p class="font-bold text-sm">Priya S.</p>
+                        <p class="text-[10px] text-gray-500">Technical Lead</p>
+                    </div>
+                    <div class="text-center">
+                        <img src="https://i.pravatar.cc/150?u=team3" class="w-20 h-20 rounded-full mx-auto mb-4 border-2 border-rural-blue">
+                        <p class="font-bold text-sm">Karthik R.</p>
+                        <p class="text-[10px] text-gray-500">Field Coordinator</p>
+                    </div>
+                    <div class="text-center">
+                        <img src="https://i.pravatar.cc/150?u=team4" class="w-20 h-20 rounded-full mx-auto mb-4 border-2 border-rural-blue">
+                        <p class="font-bold text-sm">Selvi M.</p>
+                        <p class="text-[10px] text-gray-500">UX Designer</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </template>
+
+    <template id="tpl-admin-dashboard">
+        <div class="space-y-6">
+            <h1 class="text-2xl font-bold text-gray-900">System Overview</h1>
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100 text-center">
+                    <p class="text-gray-400 text-xs uppercase font-bold mb-1">Total Patients</p>
+                    <p class="text-3xl font-bold text-gray-900">2,486</p>
+                </div>
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100 text-center">
+                    <p class="text-gray-400 text-xs uppercase font-bold mb-1">Total Doctors</p>
+                    <p class="text-3xl font-bold text-gray-900">58</p>
+                </div>
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100 text-center">
+                    <p class="text-gray-400 text-xs uppercase font-bold mb-1">Health Workers</p>
+                    <p class="text-3xl font-bold text-gray-900">126</p>
+                </div>
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100 text-center">
+                    <p class="text-gray-400 text-xs uppercase font-bold mb-1">Consultations</p>
+                    <p class="text-3xl font-bold text-gray-900">1,243</p>
+                </div>
+            </div>
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100">
+                    <h3 class="font-bold mb-4">Consultations Overview</h3>
+                    <canvas id="consultationChart" height="200"></canvas>
+                </div>
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100">
+                    <h3 class="font-bold mb-4">Top Specialties & District Stats</h3>
+                    <div class="space-y-4">
+                        <div class="flex justify-between items-center text-sm">
+                            <span class="font-medium text-gray-600">Cardiology (Dharmapuri)</span>
+                            <span class="font-bold">45%</span>
+                        </div>
+                        <div class="w-full bg-gray-100 rounded-full h-2">
+                            <div class="bg-rural-blue h-2 rounded-full" style="width: 45%"></div>
+                        </div>
+                        <div class="flex justify-between items-center text-sm">
+                            <span class="font-medium text-gray-600">Dermatology (Salem)</span>
+                            <span class="font-bold">28%</span>
+                        </div>
+                        <div class="w-full bg-gray-100 rounded-full h-2">
+                            <div class="bg-green-500 h-2 rounded-full" style="width: 28%"></div>
+                        </div>
+                    </div>
+                    <div class="mt-6 pt-6 border-t border-gray-50">
+                        <p class="text-xs font-bold text-gray-400 uppercase mb-3">Disease Statistics</p>
+                        <div class="flex justify-between text-sm">
+                            <span>Dengue (Active)</span>
+                            <span class="text-red-500 font-bold">12 Cases</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="py-12 border-t border-gray-100">
+                <h3 class="text-2xl font-bold mb-8 text-center">Our Team</h3>
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-8">
+                    <div class="text-center">
+                        <img src="https://i.pravatar.cc/150?u=team1" class="w-20 h-20 rounded-full mx-auto mb-4 border-2 border-rural-blue">
+                        <p class="font-bold text-sm">Dr. Arulmani</p>
+                        <p class="text-[10px] text-gray-500">Chief Medical Officer</p>
+                    </div>
+                    <div class="text-center">
+                        <img src="https://i.pravatar.cc/150?u=team2" class="w-20 h-20 rounded-full mx-auto mb-4 border-2 border-rural-blue">
+                        <p class="font-bold text-sm">Priya S.</p>
+                        <p class="text-[10px] text-gray-500">Technical Lead</p>
+                    </div>
+                    <div class="text-center">
+                        <img src="https://i.pravatar.cc/150?u=team3" class="w-20 h-20 rounded-full mx-auto mb-4 border-2 border-rural-blue">
+                        <p class="font-bold text-sm">Karthik R.</p>
+                        <p class="text-[10px] text-gray-500">Field Coordinator</p>
+                    </div>
+                    <div class="text-center">
+                        <img src="https://i.pravatar.cc/150?u=team4" class="w-20 h-20 rounded-full mx-auto mb-4 border-2 border-rural-blue">
+                        <p class="font-bold text-sm">Selvi M.</p>
+                        <p class="text-[10px] text-gray-500">UX Designer</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </template>
+
+    <template id="tpl-prescriptions">
+        <div class="space-y-6">
+            <h1 class="text-2xl font-bold">My Prescriptions</h1>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100">
+                    <div class="flex justify-between items-start mb-4">
+                        <div>
+                            <p class="text-xs text-gray-400 font-bold uppercase">Issued on 12 May, 2024</p>
+                            <h3 class="font-bold text-lg">Dr. Karthikeyan</h3>
+                            <p class="text-xs text-rural-blue">Cardiology Department</p>
+                        </div>
+                        <button class="text-rural-blue"><i data-lucide="download"></i></button>
+                    </div>
+                    <div class="space-y-3">
+                        <div class="flex justify-between p-3 bg-gray-50 rounded-xl">
+                            <span class="text-sm font-medium">Amlodipine 5mg</span>
+                            <span class="text-xs font-bold">1-0-1 (10 Days)</span>
+                        </div>
+                        <div class="flex justify-between p-3 bg-gray-50 rounded-xl">
+                            <span class="text-sm font-medium">Atorvastatin 10mg</span>
+                            <span class="text-xs font-bold">0-0-1 (30 Days)</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </template>
+
+    <template id="tpl-reminders">
+        <div class="space-y-6">
+            <div class="flex justify-between items-center">
+                <h1 class="text-2xl font-bold">Medicine Reminders</h1>
+                <button class="bg-rural-blue text-white px-4 py-2 rounded-xl text-sm font-bold flex items-center shadow-lg"><i data-lucide="plus" class="mr-2 w-4 h-4"></i> Add Reminder</button>
+            </div>
+            <div class="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
+                <div class="p-6 border-b border-gray-100">
+                    <h3 class="font-bold">Today's Schedule</h3>
+                </div>
+                <div class="divide-y divide-gray-50">
+                    <div class="p-6 flex items-center justify-between">
+                        <div class="flex items-center">
+                            <div class="w-12 h-12 bg-blue-100 text-rural-blue rounded-full flex items-center justify-center mr-4"><i data-lucide="clock"></i></div>
+                            <div>
+                                <p class="font-bold">Amlodipine 5mg</p>
+                                <p class="text-xs text-gray-500">Morning Dose • 08:30 AM</p>
+                            </div>
+                        </div>
+                        <button class="px-4 py-2 bg-green-100 text-green-600 rounded-lg text-xs font-bold">Mark as Taken</button>
+                    </div>
+                    <div class="p-6 flex items-center justify-between bg-orange-50/30">
+                        <div class="flex items-center">
+                            <div class="w-12 h-12 bg-orange-100 text-orange-600 rounded-full flex items-center justify-center mr-4"><i data-lucide="bell"></i></div>
+                            <div>
+                                <p class="font-bold">Atorvastatin 10mg</p>
+                                <p class="text-xs text-gray-500">Night Dose • 09:00 PM</p>
+                            </div>
+                        </div>
+                        <span class="text-xs font-bold text-orange-600">Upcoming</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </template>
+
+    <template id="tpl-profile">
+        <div class="max-w-4xl mx-auto space-y-8">
+            <h1 class="text-2xl font-bold">My Profile</h1>
+            <div class="bg-white p-8 rounded-3xl shadow-sm border border-gray-100 flex flex-col md:flex-row items-center gap-8">
+                <div class="relative">
+                    <img src="https://i.pravatar.cc/150?u=meena" class="w-32 h-32 rounded-full border-4 border-blue-50">
+                    <button class="absolute bottom-0 right-0 p-2 bg-rural-blue text-white rounded-full border-2 border-white"><i data-lucide="camera" class="w-4 h-4"></i></button>
+                </div>
+                <div class="flex-1 text-center md:text-left">
+                    <h2 class="text-2xl font-bold">Meena R</h2>
+                    <p class="text-gray-500">Patient ID: RC123456 • Kothur Village</p>
+                    <div class="mt-4 flex flex-wrap justify-center md:justify-start gap-3">
+                        <span class="px-3 py-1 bg-blue-50 text-rural-blue rounded-full text-xs font-bold">Blood: O+</span>
+                        <span class="px-3 py-1 bg-green-50 text-green-600 rounded-full text-xs font-bold">Verified User</span>
+                    </div>
+                </div>
+                <button class="bg-gray-100 text-gray-600 px-6 py-2 rounded-xl font-bold hover:bg-gray-200">Edit Profile</button>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="bg-white p-6 rounded-3xl shadow-sm border border-gray-100">
+                    <h3 class="font-bold mb-4">Contact Information</h3>
+                    <div class="space-y-4">
+                        <div class="flex justify-between">
+                            <span class="text-gray-400 text-sm">Mobile</span>
+                            <span class="font-medium">+91 98765 43210</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-gray-400 text-sm">Email</span>
+                            <span class="font-medium">meena.r@example.com</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-white p-6 rounded-3xl shadow-sm border border-gray-100">
+                    <h3 class="font-bold mb-4">Emergency Contact</h3>
+                    <div class="space-y-4">
+                        <div class="flex justify-between">
+                            <span class="text-gray-400 text-sm">Name</span>
+                            <span class="font-medium">Ramanathan (Husband)</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-gray-400 text-sm">Mobile</span>
+                            <span class="font-medium">+91 98765 43211</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </template>
+
+    <template id="tpl-settings">
+        <div class="max-w-2xl mx-auto space-y-6">
+            <h1 class="text-2xl font-bold">Settings</h1>
+            <div class="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
+                <div class="p-6 border-b border-gray-50 flex items-center justify-between">
+                    <div class="flex items-center">
+                        <i data-lucide="bell" class="text-gray-400 mr-4"></i>
+                        <div>
+                            <p class="font-bold">Notifications</p>
+                            <p class="text-xs text-gray-500">Alerts for appointments and medicines</p>
+                        </div>
+                    </div>
+                    <div class="w-10 h-5 bg-rural-blue rounded-full relative"><div class="absolute right-1 top-1 w-3 h-3 bg-white rounded-full"></div></div>
+                </div>
+                <div class="p-6 border-b border-gray-50 flex items-center justify-between">
+                    <div class="flex items-center">
+                        <i data-lucide="languages" class="text-gray-400 mr-4"></i>
+                        <div>
+                            <p class="font-bold">Language</p>
+                            <p class="text-xs text-gray-500">Currently set to: Tamil / English</p>
+                        </div>
+                    </div>
+                    <button class="text-rural-blue font-bold text-sm">Change</button>
+                </div>
+                <div class="p-6 flex items-center justify-between">
+                    <div class="flex items-center">
+                        <i data-lucide="shield" class="text-gray-400 mr-4"></i>
+                        <div>
+                            <p class="font-bold">Privacy & Security</p>
+                            <p class="text-xs text-gray-500">Data encryption and access logs</p>
+                        </div>
+                    </div>
+                    <i data-lucide="chevron-right" class="text-gray-300"></i>
+                </div>
+            </div>
+            <button onclick="logout()" class="w-full py-4 border-2 border-red-100 text-red-500 font-bold rounded-2xl hover:bg-red-50 transition">Sign Out</button>
+        </div>
+    </template>
+
+    <template id="tpl-video-consultation">
+        <div class="flex flex-col lg:flex-row gap-6 h-[calc(100vh-160px)]">
+            <div class="flex-1 bg-black rounded-3xl relative overflow-hidden group">
+                <img src="https://images.unsplash.com/photo-1612349317150-e413f6a5b1f8?auto=format&fit=crop&q=80&w=1200" class="w-full h-full object-cover opacity-80">
+                <div class="absolute top-6 left-6 bg-black/50 backdrop-blur-md text-white px-4 py-2 rounded-full flex items-center text-sm">
+                    <span class="w-2 h-2 bg-red-500 rounded-full mr-3 animate-pulse"></span> REC 00:12:45
+                </div>
+                <div class="absolute top-6 right-6 w-32 h-40 bg-gray-800 rounded-2xl border-2 border-white/20 overflow-hidden shadow-2xl">
+                    <img src="https://i.pravatar.cc/150?u=meena" class="w-full h-full object-cover">
+                </div>
+                <div class="absolute bottom-10 left-1/2 -translate-x-1/2 flex items-center space-x-6">
+                    <button class="w-14 h-14 bg-white/20 backdrop-blur-xl text-white rounded-full flex items-center justify-center hover:bg-white/40 transition"><i data-lucide="mic"></i></button>
+                    <button class="w-14 h-14 bg-white/20 backdrop-blur-xl text-white rounded-full flex items-center justify-center hover:bg-white/40 transition"><i data-lucide="video"></i></button>
+                    <button onclick="showPage('patient-dashboard')" class="w-20 h-14 bg-red-600 text-white rounded-3xl flex items-center justify-center hover:bg-red-700 transition shadow-xl"><i data-lucide="phone-off"></i></button>
+                </div>
+            </div>
+            <div class="w-full lg:w-80 bg-white rounded-3xl shadow-sm border border-gray-100 p-6 flex flex-col">
+                <h3 class="font-bold text-lg mb-6">Patient Details</h3>
+                <div class="space-y-6 flex-1">
+                    <div>
+                        <p class="text-xs text-gray-400 font-bold uppercase mb-1">Chief Complaints</p>
+                        <p class="text-sm font-medium">Chest pain and giddiness since 2 days.</p>
+                    </div>
+                    <div>
+                        <p class="text-xs text-gray-400 font-bold uppercase mb-2">Vitals</p>
+                        <div class="grid grid-cols-2 gap-3">
+                            <div class="p-2 bg-gray-50 rounded-xl">
+                                <p class="text-[10px] text-gray-500">BP</p>
+                                <p class="text-xs font-bold">120/80 mmHg</p>
+                            </div>
+                            <div class="p-2 bg-gray-50 rounded-xl">
+                                <p class="text-[10px] text-gray-500">Pulse</p>
+                                <p class="text-xs font-bold">82 bpm</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <button class="w-full bg-rural-blue text-white py-3 rounded-xl font-bold flex items-center justify-center">
+                    <i data-lucide="file-text" class="mr-2 w-4 h-4"></i> View Records
+                </button>
+            </div>
+            <div class="py-12 border-t border-gray-100">
+                <h3 class="text-2xl font-bold mb-8 text-center">Our Team</h3>
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-8">
+                    <div class="text-center">
+                        <img src="https://i.pravatar.cc/150?u=team1" class="w-20 h-20 rounded-full mx-auto mb-4 border-2 border-rural-blue">
+                        <p class="font-bold text-sm">Dr. Arulmani</p>
+                        <p class="text-[10px] text-gray-500">Chief Medical Officer</p>
+                    </div>
+                    <div class="text-center">
+                        <img src="https://i.pravatar.cc/150?u=team2" class="w-20 h-20 rounded-full mx-auto mb-4 border-2 border-rural-blue">
+                        <p class="font-bold text-sm">Priya S.</p>
+                        <p class="text-[10px] text-gray-500">Technical Lead</p>
+                    </div>
+                    <div class="text-center">
+                        <img src="https://i.pravatar.cc/150?u=team3" class="w-20 h-20 rounded-full mx-auto mb-4 border-2 border-rural-blue">
+                        <p class="font-bold text-sm">Karthik R.</p>
+                        <p class="text-[10px] text-gray-500">Field Coordinator</p>
+                    </div>
+                    <div class="text-center">
+                        <img src="https://i.pravatar.cc/150?u=team4" class="w-20 h-20 rounded-full mx-auto mb-4 border-2 border-rural-blue">
+                        <p class="font-bold text-sm">Selvi M.</p>
+                        <p class="text-[10px] text-gray-500">UX Designer</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </template>
+
+    <template id="tpl-appointment-booking">
+        <div class="max-w-4xl mx-auto bg-white rounded-3xl shadow-sm border border-gray-100 overflow-hidden">
+            <div class="p-8 bg-gray-50 border-b border-gray-100">
+                <h2 class="text-xl font-bold">Book Appointment</h2>
+                <div class="flex items-center space-x-4 mt-4">
+                    <div class="flex items-center text-rural-blue"><span class="w-6 h-6 rounded-full bg-rural-blue text-white text-xs flex items-center justify-center mr-2">1</span> Search</div>
+                    <div class="w-8 h-px bg-gray-300"></div>
+                    <div class="flex items-center text-gray-400"><span class="w-6 h-6 rounded-full bg-gray-200 text-gray-600 text-xs flex items-center justify-center mr-2">2</span> Details</div>
+                    <div class="w-8 h-px bg-gray-300"></div>
+                    <div class="flex items-center text-gray-400"><span class="w-6 h-6 rounded-full bg-gray-200 text-gray-600 text-xs flex items-center justify-center mr-2">3</span> Payment</div>
+                </div>
+            </div>
+            <div class="p-8 space-y-8">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <div class="space-y-4">
+                        <label class="block text-sm font-bold">Search Doctor</label>
+                        <div class="relative">
+                            <i data-lucide="search" class="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 w-4 h-4"></i>
+                            <input type="text" placeholder="Name or Specialty..." class="w-full pl-10 pr-4 py-2 bg-gray-50 border border-gray-200 rounded-xl text-sm">
+                        </div>
+                        <div class="grid grid-cols-2 gap-2 mt-4">
+                            <button class="py-2 bg-blue-50 text-rural-blue rounded-xl text-xs font-bold border border-blue-100">General Physician</button>
+                            <button class="py-2 bg-gray-50 text-gray-600 rounded-xl text-xs font-medium border border-gray-100">Cardiologist</button>
+                            <button class="py-2 bg-gray-50 text-gray-600 rounded-xl text-xs font-medium border border-gray-100">Pediatrician</button>
+                            <button class="py-2 bg-gray-50 text-gray-600 rounded-xl text-xs font-medium border border-gray-100">Dermatologist</button>
+                        </div>
+                    </div>
+                    <div class="space-y-4">
+                        <label class="block text-sm font-bold">Select Date & Time</label>
+                        <div class="bg-gray-50 p-4 rounded-2xl border border-gray-100">
+                             <!-- Simple calendar placeholder -->
+                             <div class="flex justify-between items-center mb-4 text-xs font-bold">
+                                <span><i data-lucide="chevron-left" class="w-4 h-4"></i></span>
+                                <span>May 2024</span>
+                                <span><i data-lucide="chevron-right" class="w-4 h-4"></i></span>
+                             </div>
+                             <div class="grid grid-cols-7 gap-1 text-center text-[10px]">
+                                <div class="text-gray-400">M</div><div class="text-gray-400">T</div><div class="text-gray-400">W</div><div class="text-gray-400">T</div><div class="text-gray-400">F</div><div class="text-gray-400">S</div><div class="text-gray-400">S</div>
+                                <div>20</div><div>21</div><div>22</div><div>23</div><div class="bg-rural-blue text-white rounded-full w-5 h-5 flex items-center justify-center mx-auto">24</div><div>25</div><div>26</div>
+                             </div>
+                        </div>
+                        <div class="grid grid-cols-3 gap-2 mt-4">
+                            <button class="py-2 bg-blue-50 text-rural-blue rounded-xl text-[10px] font-bold border border-blue-100">09:00 AM</button>
+                            <button class="py-2 bg-gray-50 text-gray-600 rounded-xl text-[10px] font-medium border border-gray-100">11:00 AM</button>
+                            <button class="py-2 bg-gray-50 text-gray-600 rounded-xl text-[10px] font-medium border border-gray-100">02:00 PM</button>
+                        </div>
+                    </div>
+                </div>
+                <button onclick="showPage('patient-dashboard')" class="w-full bg-rural-blue text-white py-4 rounded-2xl font-bold shadow-lg hover:bg-blue-700 transition">Confirm Booking</button>
+            </div>
+            <div class="py-12 border-t border-gray-100">
+                <h3 class="text-2xl font-bold mb-8 text-center">Our Team</h3>
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-8">
+                    <div class="text-center">
+                        <img src="https://i.pravatar.cc/150?u=team1" class="w-20 h-20 rounded-full mx-auto mb-4 border-2 border-rural-blue">
+                        <p class="font-bold text-sm">Dr. Arulmani</p>
+                        <p class="text-[10px] text-gray-500">Chief Medical Officer</p>
+                    </div>
+                    <div class="text-center">
+                        <img src="https://i.pravatar.cc/150?u=team2" class="w-20 h-20 rounded-full mx-auto mb-4 border-2 border-rural-blue">
+                        <p class="font-bold text-sm">Priya S.</p>
+                        <p class="text-[10px] text-gray-500">Technical Lead</p>
+                    </div>
+                    <div class="text-center">
+                        <img src="https://i.pravatar.cc/150?u=team3" class="w-20 h-20 rounded-full mx-auto mb-4 border-2 border-rural-blue">
+                        <p class="font-bold text-sm">Karthik R.</p>
+                        <p class="text-[10px] text-gray-500">Field Coordinator</p>
+                    </div>
+                    <div class="text-center">
+                        <img src="https://i.pravatar.cc/150?u=team4" class="w-20 h-20 rounded-full mx-auto mb-4 border-2 border-rural-blue">
+                        <p class="font-bold text-sm">Selvi M.</p>
+                        <p class="text-[10px] text-gray-500">UX Designer</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </template>
+
+    <template id="tpl-ai-assistant">
+        <div class="max-w-4xl mx-auto h-[calc(100vh-180px)] flex flex-col bg-white rounded-3xl shadow-sm border border-gray-100 overflow-hidden">
+            <div class="p-6 border-b border-gray-100 bg-blue-50/50 flex items-center justify-between">
+                <div class="flex items-center">
+                    <div class="w-10 h-10 bg-rural-blue rounded-full flex items-center justify-center text-white mr-4">
+                        <i data-lucide="bot"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-sm">AI Health Assistant</h3>
+                        <p class="text-[10px] text-green-600 font-medium flex items-center"><span class="w-1.5 h-1.5 bg-green-500 rounded-full mr-1"></span> Online • Tamil Support Active</p>
+                    </div>
+                </div>
+                <div class="flex space-x-2">
+                    <button class="p-2 bg-gray-100 rounded-full text-gray-600 hover:bg-gray-200 transition"><i data-lucide="history" class="w-4 h-4"></i></button>
+                    <button class="p-2 bg-gray-100 rounded-full text-gray-600 hover:bg-gray-200 transition"><i data-lucide="volume-2" class="w-4 h-4"></i></button>
+                </div>
+            </div>
+            <div class="flex-1 overflow-y-auto p-6 space-y-6" id="chat-messages">
+                <div class="flex items-start">
+                    <div class="bg-gray-100 p-4 rounded-2xl rounded-tl-none text-xs max-w-[80%]">
+                        Vanakkam! I am your AI Health Assistant. You can speak to me in Tamil or English. <br><br>
+                        How are you feeling today?
+                    </div>
+                </div>
+            </div>
+            <div class="p-6 border-t border-gray-100 bg-gray-50">
+                <form onsubmit="handleChatSubmit(event)" class="flex items-center bg-white border border-gray-200 rounded-2xl px-4 py-2 focus-within:ring-2 focus-within:ring-rural-blue transition">
+                    <button type="button" onclick="alert('Voice recognition started...')" class="text-gray-400 p-2 hover:text-rural-blue transition"><i data-lucide="mic"></i></button>
+                    <input type="text" id="chat-input" placeholder="Type or use voice in Tamil..." class="flex-1 text-sm py-2 px-2 focus:outline-none">
+                    <button type="submit" class="text-rural-blue p-2 hover:bg-blue-50 rounded-full transition"><i data-lucide="send"></i></button>
+                </form>
+            </div>
+            <div class="py-12 border-t border-gray-100">
+                <h3 class="text-2xl font-bold mb-8 text-center">Our Team</h3>
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-8">
+                    <div class="text-center">
+                        <img src="https://i.pravatar.cc/150?u=team1" class="w-20 h-20 rounded-full mx-auto mb-4 border-2 border-rural-blue">
+                        <p class="font-bold text-sm">Dr. Arulmani</p>
+                        <p class="text-[10px] text-gray-500">Chief Medical Officer</p>
+                    </div>
+                    <div class="text-center">
+                        <img src="https://i.pravatar.cc/150?u=team2" class="w-20 h-20 rounded-full mx-auto mb-4 border-2 border-rural-blue">
+                        <p class="font-bold text-sm">Priya S.</p>
+                        <p class="text-[10px] text-gray-500">Technical Lead</p>
+                    </div>
+                    <div class="text-center">
+                        <img src="https://i.pravatar.cc/150?u=team3" class="w-20 h-20 rounded-full mx-auto mb-4 border-2 border-rural-blue">
+                        <p class="font-bold text-sm">Karthik R.</p>
+                        <p class="text-[10px] text-gray-500">Field Coordinator</p>
+                    </div>
+                    <div class="text-center">
+                        <img src="https://i.pravatar.cc/150?u=team4" class="w-20 h-20 rounded-full mx-auto mb-4 border-2 border-rural-blue">
+                        <p class="font-bold text-sm">Selvi M.</p>
+                        <p class="text-[10px] text-gray-500">UX Designer</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </template>
+
+    <template id="tpl-medical-records">
+        <div class="space-y-6">
+            <div class="flex justify-between items-center">
+                <h1 class="text-2xl font-bold">Medical Records</h1>
+                <div class="flex space-x-3">
+                    <button class="bg-white border border-gray-200 text-gray-600 px-4 py-2 rounded-xl text-sm font-bold flex items-center shadow-sm hover:bg-gray-50"><i data-lucide="download" class="mr-2 w-4 h-4"></i> Download PDF</button>
+                    <button class="bg-rural-blue text-white px-4 py-2 rounded-xl text-sm font-bold flex items-center shadow-lg"><i data-lucide="plus" class="mr-2 w-4 h-4"></i> Add New Record</button>
+                </div>
+            </div>
+            <div class="flex space-x-4 border-b border-gray-100 pb-2 overflow-x-auto">
+                <button class="px-4 py-2 text-sm font-bold border-b-2 border-rural-blue text-rural-blue whitespace-nowrap">Overview</button>
+                <button class="px-4 py-2 text-sm font-medium text-gray-400 hover:text-gray-600 whitespace-nowrap">Prescriptions</button>
+                <button class="px-4 py-2 text-sm font-medium text-gray-400 hover:text-gray-600 whitespace-nowrap">Lab Reports</button>
+                <button class="px-4 py-2 text-sm font-medium text-gray-400 hover:text-gray-600 whitespace-nowrap">Vaccinations</button>
+                <button class="px-4 py-2 text-sm font-medium text-gray-400 hover:text-gray-600 whitespace-nowrap">Allergies</button>
+            </div>
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100">
+                    <div class="flex flex-col items-center text-center pb-6 border-b border-gray-50">
+                        <img src="https://i.pravatar.cc/150?u=meena" class="w-24 h-24 rounded-full border-4 border-blue-50 mb-4">
+                        <h3 class="font-bold text-lg">Meena R</h3>
+                        <p class="text-xs text-gray-400 font-bold uppercase">Patient ID: RC123456</p>
+                    </div>
+                    <div class="py-6 space-y-4">
+                        <div class="flex justify-between text-sm">
+                            <span class="text-gray-400">Gender</span>
+                            <span class="font-medium">Female</span>
+                        </div>
+                        <div class="flex justify-between text-sm">
+                            <span class="text-gray-400">Blood Group</span>
+                            <span class="font-bold text-red-500">O+</span>
+                        </div>
+                        <div class="flex justify-between text-sm">
+                            <span class="text-gray-400">Allergies</span>
+                            <span class="text-xs font-bold text-orange-600">Peanuts, Penicillin</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="lg:col-span-2 bg-white p-6 rounded-2xl shadow-sm border border-gray-100">
+                    <h3 class="font-bold mb-6">Recent Records</h3>
+                    <div class="space-y-4">
+                        <div class="p-4 border border-gray-100 rounded-2xl flex items-center justify-between">
+                            <div class="flex items-center">
+                                <div class="w-10 h-10 bg-blue-50 text-rural-blue rounded-full flex items-center justify-center mr-4"><i data-lucide="shield" class="w-5 h-5"></i></div>
+                                <div>
+                                    <p class="text-sm font-bold">COVID-19 Vaccination (Dose 2)</p>
+                                    <p class="text-xs text-gray-400">Completed at Kothur PHC</p>
+                                </div>
+                            </div>
+                            <span class="text-[10px] font-bold text-green-600 px-2 py-1 bg-green-50 rounded">Verified</span>
+                        </div>
+                        <div class="p-4 border border-gray-100 rounded-2xl flex items-center justify-between">
+                            <div class="flex items-center">
+                                <div class="w-10 h-10 bg-purple-50 text-purple-600 rounded-full flex items-center justify-center mr-4"><i data-lucide="file-text" class="w-5 h-5"></i></div>
+                                <div>
+                                    <p class="text-sm font-bold">Chest X-Ray Report</p>
+                                    <p class="text-xs text-gray-400">Dr. Karthikeyan • May 12, 2024</p>
+                                </div>
+                            </div>
+                            <button class="text-rural-blue"><i data-lucide="eye" class="w-4 h-4"></i></button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="py-12 border-t border-gray-100">
+                <h3 class="text-2xl font-bold mb-8 text-center">Our Team</h3>
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-8">
+                    <div class="text-center">
+                        <img src="https://i.pravatar.cc/150?u=team1" class="w-20 h-20 rounded-full mx-auto mb-4 border-2 border-rural-blue">
+                        <p class="font-bold text-sm">Dr. Arulmani</p>
+                        <p class="text-[10px] text-gray-500">Chief Medical Officer</p>
+                    </div>
+                    <div class="text-center">
+                        <img src="https://i.pravatar.cc/150?u=team2" class="w-20 h-20 rounded-full mx-auto mb-4 border-2 border-rural-blue">
+                        <p class="font-bold text-sm">Priya S.</p>
+                        <p class="text-[10px] text-gray-500">Technical Lead</p>
+                    </div>
+                    <div class="text-center">
+                        <img src="https://i.pravatar.cc/150?u=team3" class="w-20 h-20 rounded-full mx-auto mb-4 border-2 border-rural-blue">
+                        <p class="font-bold text-sm">Karthik R.</p>
+                        <p class="text-[10px] text-gray-500">Field Coordinator</p>
+                    </div>
+                    <div class="text-center">
+                        <img src="https://i.pravatar.cc/150?u=team4" class="w-20 h-20 rounded-full mx-auto mb-4 border-2 border-rural-blue">
+                        <p class="font-bold text-sm">Selvi M.</p>
+                        <p class="text-[10px] text-gray-500">UX Designer</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </template>
+
+    <template id="tpl-emergency-sos">
+        <div class="max-w-4xl mx-auto space-y-6">
+            <div class="bg-red-600 text-white p-8 rounded-3xl shadow-2xl relative overflow-hidden">
+                <div class="relative z-10 flex flex-col md:flex-row items-center justify-between">
+                    <div>
+                        <h1 class="text-3xl font-black mb-2 uppercase tracking-tight">Emergency SOS</h1>
+                        <p class="text-red-100 font-medium">Help is on the way! Don't panic.</p>
+                    </div>
+                    <div class="mt-6 md:mt-0 flex items-center bg-white/20 backdrop-blur-md px-6 py-3 rounded-2xl">
+                        <span class="w-3 h-3 bg-white rounded-full mr-4 animate-ping"></span>
+                        <p class="font-bold">Locating Nearest Help...</p>
+                    </div>
+                </div>
+                <div class="absolute -right-20 -bottom-20 w-64 h-64 bg-white/10 rounded-full blur-3xl"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="bg-white p-6 rounded-3xl shadow-sm border border-gray-100">
+                    <h3 class="font-bold mb-4 flex items-center"><i data-lucide="map-pin" class="mr-2 text-red-500"></i> Live Location</h3>
+                    <div class="w-full h-48 bg-gray-200 rounded-2xl overflow-hidden relative">
+                        <img src="https://images.unsplash.com/photo-1524661135-423995f22d0b?auto=format&fit=crop&q=80&w=800" class="w-full h-full object-cover grayscale opacity-50">
+                        <div class="absolute inset-0 flex items-center justify-center">
+                             <div class="relative">
+                                <div class="absolute -inset-4 bg-red-500/30 rounded-full animate-ping"></div>
+                                <div class="w-6 h-6 bg-red-600 rounded-full border-4 border-white shadow-xl relative z-10"></div>
+                             </div>
+                        </div>
+                    </div>
+                    <p class="mt-4 text-sm text-gray-600 font-medium">Kothur Village, Dharmapuri, Tamil Nadu - 636808</p>
+                </div>
+                <div class="bg-white p-6 rounded-3xl shadow-sm border border-gray-100 space-y-4">
+                    <h3 class="font-bold mb-4">Nearest Help</h3>
+                    <div class="p-4 bg-blue-50 rounded-2xl flex justify-between items-center">
+                        <div>
+                            <p class="text-xs text-blue-400 font-bold uppercase">Nearest PHC</p>
+                            <p class="font-bold text-gray-800">Kothur Primary Health Centre</p>
+                            <p class="text-xs text-gray-500">2.5 km away</p>
+                        </div>
+                        <i data-lucide="chevron-right" class="text-blue-300"></i>
+                    </div>
+                    <div class="p-4 bg-green-50 rounded-2xl flex justify-between items-center">
+                        <div>
+                            <p class="text-xs text-green-400 font-bold uppercase">Ambulance Tracking</p>
+                            <p class="font-bold text-gray-800">TN-20-AS-1234</p>
+                            <p class="text-xs text-gray-500">ETA: 8 mins</p>
+                        </div>
+                        <i data-lucide="truck" class="text-green-600"></i>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-white p-8 rounded-3xl shadow-sm border border-gray-100">
+                <h3 class="font-bold mb-6">Emergency Contacts</h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div class="flex items-center p-4 border border-gray-100 rounded-2xl">
+                        <div class="w-12 h-12 bg-gray-100 rounded-full flex items-center justify-center mr-4 text-gray-500"><i data-lucide="user"></i></div>
+                        <div>
+                            <p class="font-bold">Ramanathan (Husband)</p>
+                            <p class="text-xs text-gray-500">+91 98765 43210</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center p-4 border border-gray-100 rounded-2xl">
+                        <div class="w-12 h-12 bg-gray-100 rounded-full flex items-center justify-center mr-4 text-gray-500"><i data-lucide="user"></i></div>
+                        <div>
+                            <p class="font-bold">Kothur PHC</p>
+                            <p class="text-xs text-gray-500">+91 42978 90123</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <button onclick="showPage('patient-dashboard')" class="w-full bg-gray-100 text-gray-500 py-4 rounded-2xl font-bold hover:bg-gray-200 transition">Cancel SOS</button>
+            <div class="py-12 border-t border-gray-100">
+                <h3 class="text-2xl font-bold mb-8 text-center">Our Team</h3>
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-8">
+                    <div class="text-center">
+                        <img src="https://i.pravatar.cc/150?u=team1" class="w-20 h-20 rounded-full mx-auto mb-4 border-2 border-rural-blue">
+                        <p class="font-bold text-sm">Dr. Arulmani</p>
+                        <p class="text-[10px] text-gray-500">Chief Medical Officer</p>
+                    </div>
+                    <div class="text-center">
+                        <img src="https://i.pravatar.cc/150?u=team2" class="w-20 h-20 rounded-full mx-auto mb-4 border-2 border-rural-blue">
+                        <p class="font-bold text-sm">Priya S.</p>
+                        <p class="text-[10px] text-gray-500">Technical Lead</p>
+                    </div>
+                    <div class="text-center">
+                        <img src="https://i.pravatar.cc/150?u=team3" class="w-20 h-20 rounded-full mx-auto mb-4 border-2 border-rural-blue">
+                        <p class="font-bold text-sm">Karthik R.</p>
+                        <p class="text-[10px] text-gray-500">Field Coordinator</p>
+                    </div>
+                    <div class="text-center">
+                        <img src="https://i.pravatar.cc/150?u=team4" class="w-20 h-20 rounded-full mx-auto mb-4 border-2 border-rural-blue">
+                        <p class="font-bold text-sm">Selvi M.</p>
+                        <p class="text-[10px] text-gray-500">UX Designer</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </template>
+
+    <template id="tpl-contact-about">
+        <div class="max-w-7xl mx-auto space-y-12">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                <div>
+                    <h1 class="text-4xl font-black text-gray-900 mb-6">About RuralCare+</h1>
+                    <p class="text-lg text-gray-600 leading-relaxed">
+                        RuralCare+ is an initiative to provide accessible, affordable and quality healthcare to rural communities of Tamil Nadu through telemedicine, AI technology and digital healthcare solutions. We bridge the distance between expert medical care and those who need it most.
+                    </p>
+                    <div class="mt-8 grid grid-cols-2 gap-6">
+                        <div class="flex items-start">
+                            <i data-lucide="check-circle" class="text-rural-blue mr-3 mt-1"></i>
+                            <div>
+                                <p class="font-bold">Expert Doctors</p>
+                                <p class="text-xs text-gray-500">24/7 Availability</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start">
+                            <i data-lucide="check-circle" class="text-rural-blue mr-3 mt-1"></i>
+                            <div>
+                                <p class="font-bold">AI Diagnostics</p>
+                                <p class="text-xs text-gray-500">Smart Symptom Checker</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-blue-50 rounded-3xl p-12 relative overflow-hidden">
+                    <img src="https://images.unsplash.com/photo-1576091160550-2173dba999ef?auto=format&fit=crop&q=80&w=800" class="rounded-2xl shadow-xl relative z-10">
+                    <div class="absolute -top-10 -right-10 w-40 h-40 bg-rural-blue/10 rounded-full blur-2xl"></div>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-3xl shadow-xl p-12 grid grid-cols-1 lg:grid-cols-3 gap-12">
+                <div class="lg:col-span-1 space-y-8">
+                    <h3 class="text-2xl font-bold">Contact Us</h3>
+                    <div class="space-y-4">
+                        <div class="flex items-center">
+                            <div class="w-10 h-10 bg-blue-50 text-rural-blue rounded-full flex items-center justify-center mr-4"><i data-lucide="map-pin"></i></div>
+                            <p class="text-sm font-medium">Chennai, Tamil Nadu, India</p>
+                        </div>
+                        <div class="flex items-center">
+                            <div class="w-10 h-10 bg-blue-50 text-rural-blue rounded-full flex items-center justify-center mr-4"><i data-lucide="phone"></i></div>
+                            <p class="text-sm font-medium">+91 98765 43210</p>
+                        </div>
+                        <div class="flex items-center">
+                            <div class="w-10 h-10 bg-blue-50 text-rural-blue rounded-full flex items-center justify-center mr-4"><i data-lucide="mail"></i></div>
+                            <p class="text-sm font-medium">support@ruralcare.in</p>
+                        </div>
+                    </div>
+                    <div class="flex space-x-4 pt-4">
+                        <div class="w-10 h-10 bg-gray-100 rounded-full flex items-center justify-center text-gray-600 hover:bg-rural-blue hover:text-white cursor-pointer transition"><i data-lucide="facebook"></i></div>
+                        <div class="w-10 h-10 bg-gray-100 rounded-full flex items-center justify-center text-gray-600 hover:bg-rural-blue hover:text-white cursor-pointer transition"><i data-lucide="twitter"></i></div>
+                        <div class="w-10 h-10 bg-gray-100 rounded-full flex items-center justify-center text-gray-600 hover:bg-rural-blue hover:text-white cursor-pointer transition"><i data-lucide="instagram"></i></div>
+                    </div>
+                </div>
+                <div class="lg:col-span-2">
+                    <h3 class="text-2xl font-bold mb-8">Send us a Message</h3>
+                    <form class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <input type="text" placeholder="Your Name" class="bg-gray-50 border border-gray-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-rural-blue transition">
+                        <input type="email" placeholder="Email Address" class="bg-gray-50 border border-gray-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-rural-blue transition">
+                        <input type="text" placeholder="Subject" class="md:col-span-2 bg-gray-50 border border-gray-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-rural-blue transition">
+                        <textarea placeholder="Your Message" rows="4" class="md:col-span-2 bg-gray-50 border border-gray-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-rural-blue transition"></textarea>
+                        <button type="button" onclick="alert('Message Sent!')" class="md:col-span-2 bg-rural-blue text-white py-4 rounded-xl font-bold shadow-lg hover:bg-blue-700 transition">Send Message</button>
+                    </form>
+                </div>
+            </div>
+
+            <div class="py-12">
+                <h3 class="text-2xl font-bold mb-8 text-center">Frequently Asked Questions</h3>
+                <div class="space-y-4 max-w-3xl mx-auto">
+                    <div class="bg-white p-6 rounded-2xl border border-gray-100 shadow-sm">
+                        <p class="font-bold text-sm mb-2">How do I book an appointment?</p>
+                        <p class="text-xs text-gray-600">You can book an appointment by clicking the "Book Consultation" button on the home page or from your patient dashboard.</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-2xl border border-gray-100 shadow-sm">
+                        <p class="font-bold text-sm mb-2">Is this service available in Tamil?</p>
+                        <p class="text-xs text-gray-600">Yes, our doctors and AI assistant fully support Tamil for a comfortable experience.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="py-12 border-t border-gray-100">
+                <h3 class="text-2xl font-bold mb-8 text-center">Our Team</h3>
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-8">
+                    <div class="text-center">
+                        <img src="https://i.pravatar.cc/150?u=team1" class="w-20 h-20 rounded-full mx-auto mb-4 border-2 border-rural-blue">
+                        <p class="font-bold text-sm">Dr. Arulmani</p>
+                        <p class="text-[10px] text-gray-500">Chief Medical Officer</p>
+                    </div>
+                    <div class="text-center">
+                        <img src="https://i.pravatar.cc/150?u=team2" class="w-20 h-20 rounded-full mx-auto mb-4 border-2 border-rural-blue">
+                        <p class="font-bold text-sm">Priya S.</p>
+                        <p class="text-[10px] text-gray-500">Technical Lead</p>
+                    </div>
+                    <div class="text-center">
+                        <img src="https://i.pravatar.cc/150?u=team3" class="w-20 h-20 rounded-full mx-auto mb-4 border-2 border-rural-blue">
+                        <p class="font-bold text-sm">Karthik R.</p>
+                        <p class="text-[10px] text-gray-500">Field Coordinator</p>
+                    </div>
+                    <div class="text-center">
+                        <img src="https://i.pravatar.cc/150?u=team4" class="w-20 h-20 rounded-full mx-auto mb-4 border-2 border-rural-blue">
+                        <p class="font-bold text-sm">Selvi M.</p>
+                        <p class="text-[10px] text-gray-500">UX Designer</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </template>
+
+    <footer class="bg-gray-900 text-white py-8 mt-12" id="main-footer">
+        <div class="max-w-7xl mx-auto px-4 flex flex-col md:flex-row justify-between items-center text-xs opacity-60">
+            <p>© 2024 RuralCare+. All rights reserved.</p>
+            <div class="flex space-x-6 mt-4 md:mt-0">
+                <a href="#" class="hover:underline">Privacy Policy</a>
+                <a href="#" class="hover:underline">Terms & Conditions</a>
+                <a href="#" class="hover:underline">Support</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        lucide.createIcons();
+        let currentUser = null;
+
+        const SIDEBAR_CONFIG = {
+            patient: [
+                { id: 'patient-dashboard', icon: 'layout', label: 'Dashboard' },
+                { id: 'appointments', icon: 'calendar', label: 'Appointments' },
+                { id: 'consultations', icon: 'video', label: 'Consultations' },
+                { id: 'medical-records', icon: 'file-text', label: 'Medical Records' },
+                { id: 'prescriptions', icon: 'clipboard', label: 'Prescriptions' },
+                { id: 'reminders', icon: 'bell', label: 'Medicine Reminder' },
+                { id: 'ai-assistant', icon: 'bot', label: 'AI Assistant' },
+                { id: 'emergency-sos', icon: 'alert-triangle', label: 'Emergency SOS' },
+                { id: 'profile', icon: 'user', label: 'Profile' },
+                { id: 'settings', icon: 'settings', label: 'Settings' }
+            ],
+            doctor: [
+                { id: 'doctor-dashboard', icon: 'layout', label: 'Dashboard' },
+                { id: 'patient-queue', icon: 'users', label: 'Patient Queue' },
+                { id: 'appointments', icon: 'calendar', label: 'Appointments' },
+                { id: 'consultations', icon: 'video', label: 'Consultations' },
+                { id: 'medical-records', icon: 'file-text', label: 'Medical Records' },
+                { id: 'calendar', icon: 'calendar', label: 'Calendar' },
+                { id: 'analytics', icon: 'bar-chart-2', label: 'Analytics' },
+                { id: 'settings', icon: 'settings', label: 'Settings' }
+            ],
+            'health-worker': [
+                { id: 'health-worker-dashboard', icon: 'layout', label: 'Dashboard' },
+                { id: 'register-patient', icon: 'user-plus', label: 'Register Patient' },
+                { id: 'upload-vitals', icon: 'activity', label: 'Upload Vitals' },
+                { id: 'appointments', icon: 'calendar', label: 'Schedule' },
+                { id: 'vaccination', icon: 'shield', label: 'Vaccination' },
+                { id: 'health-camp', icon: 'map-pin', label: 'Health Camp' },
+                { id: 'offline-sync', icon: 'refresh-cw', label: 'Offline Sync' },
+                { id: 'settings', icon: 'settings', label: 'Settings' }
+            ],
+            admin: [
+                { id: 'admin-dashboard', icon: 'layout', label: 'Dashboard' },
+                { id: 'manage-doctors', icon: 'users', label: 'Doctors' },
+                { id: 'manage-patients', icon: 'user', label: 'Patients' },
+                { id: 'health-workers', icon: 'activity', label: 'Health Workers' },
+                { id: 'reports', icon: 'file-bar-chart', label: 'Reports' },
+                { id: 'analytics', icon: 'globe', label: 'District Analytics' },
+                { id: 'system-settings', icon: 'settings', label: 'System Settings' }
+            ]
+        };
+
+        function showPage(pageId) {
+            const isDashboard = pageId.includes('dashboard') || ['appointments', 'consultations', 'medical-records', 'prescriptions', 'ai-assistant', 'emergency-sos', 'profile', 'patient-queue', 'analytics', 'register-patient', 'upload-vitals', 'vaccination', 'health-camp', 'offline-sync'].includes(pageId);
+
+            document.getElementById('main-nav').style.display = isDashboard ? 'none' : 'block';
+            document.getElementById('main-footer').style.display = isDashboard ? 'none' : 'block';
+            document.getElementById('public-pages').style.display = isDashboard ? 'none' : 'block';
+            document.getElementById('dashboard-layout').classList.toggle('hidden', !isDashboard);
+
+            if (isDashboard) {
+                loadDashboardContent(pageId);
+            } else {
+                document.querySelectorAll('.page-view').forEach(p => p.classList.add('hidden'));
+                const page = document.getElementById(pageId + '-page');
+                if (page) {
+                    page.classList.remove('hidden');
+                    lucide.createIcons();
+                }
+            }
+            window.scrollTo(0,0);
+        }
+
+        function loadDashboardContent(contentId) {
+            const container = document.getElementById('dashboard-content');
+            let templateId = 'tpl-' + contentId;
+
+            // Mapping IDs to specific templates if naming differs
+            const MAPPINGS = {
+                'appointments': 'tpl-appointment-booking',
+                'consultations': 'tpl-video-consultation',
+                'reminders': 'tpl-reminders'
+            };
+
+            if (MAPPINGS[contentId]) templateId = MAPPINGS[contentId];
+
+            // Map sub-pages to dashboards if template doesn't exist
+            if (!document.getElementById(templateId)) {
+                if (currentUser.role === 'patient') templateId = 'tpl-patient-dashboard';
+                else if (currentUser.role === 'doctor') templateId = 'tpl-doctor-dashboard';
+                else if (currentUser.role === 'health-worker') templateId = 'tpl-health-worker-dashboard';
+                else if (currentUser.role === 'admin') templateId = 'tpl-admin-dashboard';
+            }
+
+            // Special overrides
+            if (contentId === 'ai-assistant') templateId = 'tpl-ai-assistant';
+            if (contentId === 'emergency-sos') templateId = 'tpl-emergency-sos';
+            if (contentId === 'medical-records') templateId = 'tpl-medical-records';
+
+            const template = document.getElementById(templateId) || document.getElementById('tpl-patient-dashboard');
+
+            container.innerHTML = '';
+            container.appendChild(template.content.cloneNode(true));
+
+            document.getElementById('header-title').innerText = contentId.split('-').map(w => w.charAt(0).toUpperCase() + w.slice(1)).join(' ');
+
+            updateSidebarActive(contentId);
+            lucide.createIcons();
+
+            if (contentId === 'admin-dashboard') initAdminCharts();
+        }
+
+        function updateSidebarActive(activeId) {
+            document.querySelectorAll('.sidebar-item').forEach(item => {
+                item.classList.remove('sidebar-item-active');
+                if (item.dataset.id === activeId) item.classList.add('sidebar-item-active');
+            });
+        }
+
+        function doLogin() {
+            const role = document.getElementById('login-role').value;
+            currentUser = { role: role, name: role.charAt(0).toUpperCase() + role.slice(1).replace('-', ' ') + ' User' };
+
+            // Build Sidebar
+            const nav = document.getElementById('sidebar-nav');
+            nav.innerHTML = '';
+            SIDEBAR_CONFIG[role].forEach(item => {
+                const a = document.createElement('a');
+                a.href = "javascript:void(0)";
+                a.className = "sidebar-item flex items-center px-3 py-3 text-sm font-medium rounded-xl transition hover:bg-gray-50 text-gray-600";
+                a.dataset.id = item.id;
+                a.onclick = () => showPage(item.id);
+                a.innerHTML = `<i data-lucide="${item.icon}" class="mr-3 w-5 h-5"></i> ${item.label}`;
+                nav.appendChild(a);
+            });
+
+            document.getElementById('user-display-name').innerText = currentUser.name;
+            document.getElementById('user-role-label').innerText = role.replace('-', ' ');
+
+            showPage(role + '-dashboard');
+        }
+
+        function logout() {
+            currentUser = null;
+            showPage('landing');
+        }
+
+        function initAdminCharts() {
+            const ctx = document.getElementById('consultationChart');
+            if (!ctx) return;
+            new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'],
+                    datasets: [{
+                        label: 'Consultations',
+                        data: [65, 59, 80, 81, 56, 95],
+                        borderColor: '#0056b3',
+                        backgroundColor: 'rgba(0, 86, 179, 0.1)',
+                        fill: true,
+                        tension: 0.4
+                    }]
+                },
+                options: { plugins: { legend: { display: false } }, scales: { y: { beginAtZero: true } } }
+            });
+        }
+
+        function toggleSidebar() {
+            const sidebar = document.getElementById('dashboard-sidebar');
+            sidebar.classList.toggle('sidebar-hidden');
+            sidebar.classList.toggle('sidebar-visible');
+        }
+
+        function handleChatSubmit(e) {
+            e.preventDefault();
+            const input = document.getElementById('chat-input');
+            const message = input.value.trim();
+            if (!message) return;
+
+            addChatMessage('user', message);
+            input.value = '';
+
+            setTimeout(() => {
+                addChatMessage('bot', "Thank you for sharing. I'm analyzing your symptoms. Based on your input, it seems you might have a common flu. I recommend consulting with a doctor for a proper diagnosis.");
+            }, 1000);
+        }
+
+        function addChatMessage(role, text) {
+            const container = document.getElementById('chat-messages');
+            const div = document.createElement('div');
+            div.className = `flex ${role === 'user' ? 'justify-end' : 'justify-start'}`;
+            div.innerHTML = `
+                <div class="${role === 'user' ? 'bg-rural-blue text-white rounded-tr-none' : 'bg-gray-100 text-gray-800 rounded-tl-none'} p-4 rounded-2xl text-xs max-w-[80%]">
+                    ${text}
+                </div>
+            `;
+            container.appendChild(div);
+            container.scrollTop = container.scrollHeight;
+        }
+
+        // Initialize with Landing
+        showPage('landing');
+    </script>
+</body>
+</html>
